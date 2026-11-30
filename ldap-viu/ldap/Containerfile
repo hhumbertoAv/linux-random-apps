@@ -1,0 +1,20 @@
+FROM docker.io/library/alpine:3.22
+
+# clean.sh finds all the images of the project by this label. It goes right
+# after FROM so that the intermediate build layers also have it.
+LABEL project=ldap-viu
+
+# The MDB backend is a separate package. openldap-clients gives ldapwhoami,
+# which run.sh uses to wait until the server is up.
+RUN apk add --no-cache openldap openldap-back-mdb openldap-clients
+
+# Template: entrypoint.sh fills in the admin password at each start.
+COPY slapd.conf /etc/openldap/slapd.conf.in
+COPY viu.ldif /ldif/viu.ldif
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
+
+ENV LDAP_ADMIN_PASSWORD=admin
+
+EXPOSE 389
+
+ENTRYPOINT ["/entrypoint.sh"]

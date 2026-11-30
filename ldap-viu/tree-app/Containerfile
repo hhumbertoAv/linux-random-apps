@@ -1,0 +1,13 @@
+FROM docker.io/library/python:3.13-alpine
+
+# See ldap/Containerfile.
+LABEL project=ldap-viu
+
+# ldap3 is pure Python, so the image needs no C compiler.
+RUN pip install --no-cache-dir ldap3==2.9.1
+
+COPY print_tree.py /app/print_tree.py
+
+USER nobody
+
+ENTRYPOINT ["python3", "/app/print_tree.py"]

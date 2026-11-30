@@ -1,0 +1,149 @@
+# Initial tree of dc=viu,dc=es. All the people and devices are invented.
+# A parent entry must come before its children.
+
+# dcObject only adds the "dc" attribute; organization is the real class.
+dn: dc=viu,dc=es
+objectClass: dcObject
+objectClass: organization
+dc: viu
+o: VIU
+description: Universidad Internacional de Valencia
+
+# "c" must be a two-letter ISO 3166 code.
+dn: c=ES,dc=viu,dc=es
+objectClass: country
+c: ES
+description: España
+
+dn: ou=Profesores,c=ES,dc=viu,dc=es
+objectClass: organizationalUnit
+ou: Profesores
+description: Teaching staff
+
+dn: ou=Alumnos,c=ES,dc=viu,dc=es
+objectClass: organizationalUnit
+ou: Alumnos
+description: Students
+
+dn: ou=Administrativos,c=ES,dc=viu,dc=es
+objectClass: organizationalUnit
+ou: Administrativos
+description: Administrative staff
+
+dn: ou=Grupos,c=ES,dc=viu,dc=es
+objectClass: organizationalUnit
+ou: Grupos
+description: Groups of people
+
+dn: ou=Equipos,c=ES,dc=viu,dc=es
+objectClass: organizationalUnit
+ou: Equipos
+description: Computers and servers
+
+# inetOrgPerson requires "cn" and "sn".
+dn: uid=lgarcia,ou=Profesores,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: lgarcia
+cn: Lucía García
+givenName: Lucía
+sn: García
+title: Profesora titular
+mail: lgarcia@viu.es
+
+dn: uid=jmartinez,ou=Profesores,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: jmartinez
+cn: Javier Martínez
+givenName: Javier
+sn: Martínez
+title: Profesor asociado
+mail: jmartinez@viu.es
+
+dn: uid=asanchez,ou=Profesores,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: asanchez
+cn: Ana Sánchez
+givenName: Ana
+sn: Sánchez
+title: Catedrática
+mail: asanchez@viu.es
+
+dn: uid=plopez,ou=Alumnos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: plopez
+cn: Pablo López
+givenName: Pablo
+sn: López
+title: Grado en Ingeniería Informática
+mail: plopez@alumno.viu.es
+
+dn: uid=mruiz,ou=Alumnos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: mruiz
+cn: María Ruiz
+givenName: María
+sn: Ruiz
+title: Máster en Ciberseguridad
+mail: mruiz@alumno.viu.es
+
+dn: uid=dfernandez,ou=Alumnos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: dfernandez
+cn: David Fernández
+givenName: David
+sn: Fernández
+title: Máster en Big Data
+mail: dfernandez@alumno.viu.es
+
+dn: uid=cnavarro,ou=Administrativos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: cnavarro
+cn: Carmen Navarro
+givenName: Carmen
+sn: Navarro
+title: Secretaría académica
+mail: cnavarro@viu.es
+
+dn: uid=ivega,ou=Administrativos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: ivega
+cn: Iván Vega
+givenName: Iván
+sn: Vega
+title: Soporte TI
+mail: ivega@viu.es
+
+dn: uid=rmoreno,ou=Administrativos,c=ES,dc=viu,dc=es
+objectClass: inetOrgPerson
+uid: rmoreno
+cn: Rosa Moreno
+givenName: Rosa
+sn: Moreno
+title: Admisiones
+mail: rmoreno@viu.es
+
+# groupOfNames requires at least one "member", written as a full DN.
+dn: cn=profesores-informatica,ou=Grupos,c=ES,dc=viu,dc=es
+objectClass: groupOfNames
+cn: profesores-informatica
+description: Teachers of the computer science degree
+member: uid=lgarcia,ou=Profesores,c=ES,dc=viu,dc=es
+member: uid=jmartinez,ou=Profesores,c=ES,dc=viu,dc=es
+
+dn: cn=delegados,ou=Grupos,c=ES,dc=viu,dc=es
+objectClass: groupOfNames
+cn: delegados
+description: Student representatives
+member: uid=mruiz,ou=Alumnos,c=ES,dc=viu,dc=es
+
+dn: cn=srv-campus-virtual,ou=Equipos,c=ES,dc=viu,dc=es
+objectClass: device
+cn: srv-campus-virtual
+description: Campus virtual server
+owner: uid=ivega,ou=Administrativos,c=ES,dc=viu,dc=es
+
+dn: cn=pc-secretaria-01,ou=Equipos,c=ES,dc=viu,dc=es
+objectClass: device
+cn: pc-secretaria-01
+description: Secretary office computer
+owner: uid=cnavarro,ou=Administrativos,c=ES,dc=viu,dc=es

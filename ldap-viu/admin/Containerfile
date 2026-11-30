@@ -1,0 +1,31 @@
+# Not osixia/phpldapadmin: it runs PHP with php-fpm, and the Ubuntu AppArmor
+# profile "php-fpm" (applied by path, also inside rootless containers)
+# does not let it read the web files. Here PHP runs inside Apache (mod_php).
+FROM docker.io/library/debian:trixie-slim
+
+# See ldap/Containerfile.
+LABEL project=ldap-viu
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        phpldapadmin apache2 libapache2-mod-php \
+    && rm -rf /var/lib/apt/lists/*
+
+# The LDAP host stays at its default, 127.0.0.1: the containers of the pod
+# share the network. bind_id is only the DN pre-filled in the login form.
+RUN sed -i \
+        -e "s|array('dc=example,dc=com')|array('dc=viu,dc=es')|" \
+        -e "s|'cn=admin,dc=example,dc=com'|'cn=admin,dc=viu,dc=es'|" \
+        /etc/phpldapadmin/config.php
+
+# The Debian package serves the app at /phpldapadmin, not at /.
+RUN echo 'RedirectMatch ^/$ /phpldapadmin/' > /etc/apache2/conf-enabled/redirect-root.conf
+
+RUN ln -sf /dev/stdout /var/log/apache2/access.log \
+    && ln -sf /dev/stderr /var/log/apache2/error.log
+
+EXPOSE 80
+
+# Not "apache2ctl": it runs Apache under a shell that does not pass on the
+# signal of "podman stop". With exec, apache2 is PID 1.
+CMD ["/bin/sh", "-c", ". /etc/apache2/envvars && mkdir -p \"$APACHE_RUN_DIR\" && exec apache2 -D FOREGROUND"]
