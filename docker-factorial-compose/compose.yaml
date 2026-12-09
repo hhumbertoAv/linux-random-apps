@@ -1,0 +1,25 @@
+# Compose version: the two containers of ../docker-factorial-manual,
+# described in a file instead of started by hand.
+#
+#   docker compose up -d --build    build the images and start the containers
+#   docker compose down             stop and remove the containers
+
+services:
+  writer:
+    build: ./writer
+    # Without init the main process is PID 1, which ignores SIGTERM if it
+    # has no handler for it, and the container takes 10 seconds to stop.
+    init: true
+    volumes:
+      # Bind mount: the folder ./data of the host is /data in the container.
+      - ./data:/data
+
+  web:
+    build: ./web
+    init: true
+    ports:
+      # Port 8080 of the host goes to port 80 of the container.
+      - "8080:80"
+    volumes:
+      # The same folder, read-only: the web server only reads numero.txt.
+      - ./data:/data:ro

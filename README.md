@@ -2,9 +2,9 @@
 
 Small programs that I use to show how some parts of Linux work: eBPF,
 cgroups, real-time scheduling, W^X memory protection, the cost of a
-system call and an LDAP server in containers. They are examples to read
-and run, not real tools. Each example has its own directory and its own
-README with the steps.
+system call, an LDAP server in containers and a bind mount shared by two
+containers. They are examples to read and run, not real tools. Each
+example has its own directory and its own README with the steps.
 
 ## Examples
 
@@ -16,6 +16,8 @@ README with the steps.
 | [`mmap-wxorx/`](mmap-wxorx/) | Why W^X is important: a buffer overflow changes a function pointer so it points to a writable **and** executable `mmap` region. This is a bad practice on purpose. | gcc |
 | [`write-benchmark/`](write-benchmark/) | Measures the cost of a system call: the same data written with one `write()` per entry vs. with a user-space buffer. | gcc, make |
 | [`ldap-viu/`](ldap-viu/) | An OpenLDAP server in a Podman pod with a 3-level tree for `dc=viu,dc=es`, phpLDAPadmin as web admin and a Python app that prints the tree. | podman |
+| [`docker-factorial-manual/`](docker-factorial-manual/) | Two containers that share a folder of the host with a **bind mount**: one writes a random number to a file every 5 seconds, the other is a web server that runs a C program to print its factorial. They are started by hand, with `build` and `run` commands. | docker or podman, curl |
+| [`docker-factorial-compose/`](docker-factorial-compose/) | The same two containers, described in a `compose.yaml` file and started with Docker Compose. | docker compose or podman-compose, curl |
 
 ## Building
 
@@ -38,6 +40,12 @@ make
 clang -O2 -g -target bpf -c ctrlz_count.bpf.c -o ctrlz_count.bpf.o
 
 # ldap-viu (builds the images and starts the containers)
+./run.sh
+
+# docker-factorial-manual (builds the images and starts the containers)
+./run.sh
+
+# docker-factorial-compose (the same, with Docker Compose)
 ./run.sh
 ```
 
